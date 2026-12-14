@@ -21,7 +21,7 @@ const cartProductModal = document.getElementById("productModal");
 ========================= */
 
 // Messenger link used after the order message is copied.
-const MESSENGER_URL = "https://www.messenger.com/t/1336559716215386";
+const MESSENGER_URL = "https://m.me/1336559716215386";
 // Local storage key
 const CART_STORAGE_KEY = "whimsineryCart";
 
