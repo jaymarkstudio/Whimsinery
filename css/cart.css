@@ -1,0 +1,915 @@
+/* ==========================================================
+   WhimSinery – css/cart.css  (restyled to match the landing page)
+   Same class names as before, so your HTML and JS keep working.
+   Uses the variables from style.css / products.css (--pink, --pink-l,
+   --ribbon, --lav, --purple, --brown, --yellow, --head, --body, --pop).
+   ========================================================== */
+
+:root {
+    --slide: cubic-bezier(.2, .9, .3, 1);
+    --err: #d6336c;
+}
+
+@keyframes cartRing {
+    0% { box-shadow: 0 6px 0 #cf3b74, 0 0 0 0 #f4679d99; }
+    100% { box-shadow: 0 6px 0 #cf3b74, 0 0 0 16px #f4679d00; }
+}
+
+@keyframes cartShine {
+    to { left: 150%; }
+}
+
+@keyframes cartBump {
+    40% { scale: 1.6; }
+}
+
+@keyframes cartShake {
+    25% { translate: -5px 0; }
+    75% { translate: 5px 0; }
+}
+
+/* shared pink 3D button look (same as the landing page buttons) */
+.empty-cart button,
+.cart-foot button,
+.submit-order-button,
+.add-to-cart-button {
+    position: relative;
+    overflow: hidden;
+    padding: 13px 26px;
+    color: #fff;
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 1.02rem;
+    letter-spacing: .03em;
+    background: linear-gradient(180deg, #ff8fba, var(--pink));
+    border: 3px solid #fff;
+    border-radius: 18px;
+    box-shadow: 0 6px 0 #cf3b74;
+    cursor: pointer;
+    transition: translate .2s var(--pop), scale .2s;
+    animation: cartRing 2.4s infinite;
+}
+
+.empty-cart button::after,
+.cart-foot button::after,
+.submit-order-button::after,
+.add-to-cart-button::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, #ffffffaa, transparent);
+    transform: skewX(-20deg);
+    animation: cartShine 3.4s infinite;
+    pointer-events: none;
+}
+
+.empty-cart button:hover,
+.cart-foot button:hover,
+.submit-order-button:hover,
+.add-to-cart-button:hover {
+    translate: 0 -4px;
+    scale: 1.03;
+}
+
+.empty-cart button:active,
+.cart-foot button:active,
+.submit-order-button:active,
+.add-to-cart-button:active {
+    translate: 0 5px;
+    animation: none;
+    box-shadow: 0 1px 0 #cf3b74;
+}
+
+.empty-cart button:disabled,
+.cart-foot button:disabled,
+.submit-order-button:disabled,
+.add-to-cart-button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+
+/* =========================
+   CART BUTTON (navbar)
+========================= */
+
+.cart-button {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
+    background: var(--ribbon);
+    color: var(--pink-d);
+    cursor: pointer;
+    transition: translate .3s var(--pop), rotate .3s, background .25s, color .25s;
+}
+
+.cart-button:hover {
+    background: var(--pink);
+    color: #fff;
+    translate: 0 -4px;
+    rotate: -8deg;
+}
+
+ /* =========================
+   CART NOTIFICATION BADGE
+========================= */
+
+.cart-button {
+    position: relative;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -9px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+
+    border-radius: 50%;
+    background: #e53955;
+    color: white;
+
+    font-size: 11px;
+    font-weight: 700;
+    border: 2px solid white;
+}
+
+.cart-badge[hidden] {
+    display: none;
+}
+
+.cart-badge.bump {
+    animation: cartBump .45s var(--pop);
+}
+
+
+/* =========================
+   CART OVERLAY
+========================= */
+
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: #b9a2ff66;
+    backdrop-filter: blur(4px);
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s, visibility .3s;
+}
+
+.cart-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================
+   CART PANEL
+========================= */
+
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1000;
+
+    width: 100%;
+    max-width: 430px;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #fff7fb;
+    border-left: 4px dashed #ff9cc0;
+    border-radius: 36px 0 0 36px;
+    box-shadow: -20px 0 60px #f4679d44;
+    color: var(--brown);
+
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform .5s var(--slide), visibility .5s;
+}
+
+.cart-panel.active {
+    transform: translateX(0);
+    visibility: visible;
+}
+
+
+/* =========================
+   CART HEADER
+========================= */
+
+.cart-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 22px 22px 16px 28px;
+    border-bottom: 3px dashed var(--pink-l);
+}
+
+.cart-head h2,
+.cart-head h3 {
+    font-family: var(--head);
+    font-weight: 400;
+    font-size: 2rem;
+    line-height: 1.1;
+    color: var(--pink);
+    text-shadow: 2px 2px 0 var(--pink-l);
+}
+
+.cart-head button {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    background: var(--pink);
+    color: #fff;
+    font-size: 1.6rem;
+    line-height: 1;
+    box-shadow: none;
+    cursor: pointer;
+    transition: scale .2s var(--pop), rotate .3s var(--pop);
+}
+
+.cart-head button:hover {
+    scale: 1.15;
+    rotate: 90deg;
+}
+
+
+/* =========================
+   CART BODY
+========================= */
+
+.cart-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 22px;
+}
+
+
+/* =========================
+   EMPTY CART
+========================= */
+
+.empty-cart {
+    min-height: 250px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    gap: 14px;
+}
+
+.empty-cart p {
+    max-width: 22ch;
+    font-family: var(--head);
+    font-size: 1.5rem;
+    line-height: 1.2;
+    color: var(--pink);
+}
+
+
+/* =========================
+   CART ITEMS
+========================= */
+
+.cart-item {
+    position: relative;
+    display: flex;
+    gap: 14px;
+
+    margin-bottom: 14px;
+    padding: 12px;
+    background: #fff;
+    border: 3px solid #fff;
+    border-radius: 24px;
+    box-shadow: 0 0 0 2px var(--pink-l), 0 8px 20px #f4679d26;
+}
+
+.cart-item img {
+    width: 85px;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 16px;
+    background: #ffe3ee;
+}
+
+.cart-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.cart-item-info h4 {
+    margin-bottom: 4px;
+    font-family: var(--head);
+    font-weight: 400;
+    font-size: 1.25rem;
+    line-height: 1.1;
+    color: var(--pink);
+}
+
+.cart-item-info p {
+    margin-bottom: 4px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--brown);
+    opacity: .85;
+    overflow-wrap: anywhere;
+}
+
+.cart-item-price,
+.cart-item-subtotal {
+    font-weight: 600;
+    color: var(--pink-d);
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.cart-item-controls button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: var(--pink);
+    color: #fff;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: scale .2s var(--pop), background .2s;
+}
+
+.cart-item-controls button:hover {
+    scale: 1.15;
+}
+
+.cart-item-controls .remove-item {
+    width: auto;
+    height: auto;
+    margin-left: auto;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--lav);
+    color: var(--pink-d);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.cart-item-controls .remove-item:hover {
+    background: var(--pink);
+    color: #fff;
+    scale: 1;
+}
+
+
+/* =========================
+   CART FOOTER
+========================= */
+
+.cart-foot {
+    padding: 18px 22px 22px;
+    border-top: 3px dashed var(--pink-l);
+    background: #fff;
+}
+
+.cart-total-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    font-weight: 600;
+}
+
+.cart-total-row:last-of-type {
+    font-size: 1.1rem;
+}
+
+.cart-total-row:last-of-type strong,
+.cart-total-row:last-of-type span:last-child {
+    font-family: var(--head);
+    font-weight: 400;
+    font-size: 1.8rem;
+    color: var(--pink);
+    text-shadow: 2px 2px 0 var(--pink-l);
+}
+
+.cart-foot button {
+    width: 100%;
+}
+
+
+/* =========================
+   CHECKOUT VIEW
+========================= */
+
+.checkout-view {
+    display: none;
+    padding: 20px 22px;
+}
+
+.checkout-view.active {
+    display: block;
+}
+
+.checkout-view h2 {
+    margin-bottom: 16px;
+    font-family: var(--head);
+    font-weight: 400;
+    font-size: 1.9rem;
+    color: var(--pink);
+    text-shadow: 2px 2px 0 var(--pink-l);
+}
+
+.order-summary {
+    margin-bottom: 24px;
+    padding: 16px;
+    background: #fff;
+    border: 3px dashed #ffb3cf;
+    border-radius: 26px;
+    box-shadow: 0 10px 26px #f4679d26;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 2px dotted var(--pink-l);
+    font-size: 14px;
+}
+
+.summary-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+
+/* =========================
+   CUSTOMER DETAILS FORM
+========================= */
+
+.checkout-view form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.checkout-view label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--pink-d);
+}
+
+.checkout-view input,
+.checkout-view textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 3px dashed var(--purple);
+    border-radius: 20px;
+    outline: none;
+    background: var(--lav);
+    color: var(--brown);
+    font: inherit;
+    transition: border-color .25s, box-shadow .25s, background .25s;
+}
+
+.checkout-view input::placeholder,
+.checkout-view textarea::placeholder {
+    color: #a99ccf;
+}
+
+.checkout-view input:focus,
+.checkout-view textarea:focus {
+    border-color: var(--pink);
+    background: #fff;
+    box-shadow: 0 0 0 5px #f4679d26;
+}
+
+.checkout-view textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* validation messages – covers the usual class names, rename to match your JS */
+.checkout-view .error,
+.checkout-view .error-message,
+.checkout-view .field-error {
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--err);
+}
+
+.checkout-view input.error,
+.checkout-view textarea.error,
+.checkout-view input.invalid,
+.checkout-view textarea.invalid,
+.checkout-view .has-error input,
+.checkout-view .has-error textarea {
+    border-color: var(--err);
+    background: #fff0f5;
+    animation: cartShake .35s;
+}
+
+
+/* =========================
+   ORDER REMINDERS
+========================= */
+
+.order-reminders {
+    margin: 20px 0;
+    padding: 14px 18px;
+    border: 3px dashed #ffd36b;
+    border-radius: 24px;
+    background: repeating-linear-gradient(45deg, var(--yellow) 0 14px, #fff9d6 14px 28px);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.order-reminders ul {
+    padding-left: 0;
+    list-style: none;
+}
+
+.order-reminders li {
+    position: relative;
+    padding-left: 22px;
+}
+
+.order-reminders li::before {
+    content: "♡";
+    position: absolute;
+    left: 0;
+    color: var(--pink);
+    font-weight: 600;
+}
+
+
+/* =========================
+   SUBMIT ORDER
+========================= */
+
+.submit-order-button {
+    width: 100%;
+}
+
+
+/* =========================
+   ORDER SUCCESS
+========================= */
+
+.order-success {
+    display: none;
+    padding: 28px 22px;
+    text-align: center;
+}
+
+.order-success.active {
+    display: block;
+}
+
+.order-success h2,
+.order-success h3 {
+    margin-bottom: 10px;
+    font-family: var(--head);
+    font-weight: 400;
+    font-size: 1.9rem;
+    color: var(--pink);
+    text-shadow: 2px 2px 0 var(--pink-l);
+}
+
+
+/* =========================
+   ADD TO CART CONTROLS
+========================= */
+
+.add-to-cart-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 22px;
+    padding: 14px;
+    border: 3px dashed var(--purple);
+    border-radius: 28px;
+    background: var(--lav);
+}
+
+.cart-quantity {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 40px;
+    background: #fff;
+}
+
+.quantity-minus,
+.quantity-plus {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: var(--pink);
+    color: #fff;
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+    transition: scale .2s var(--pop);
+}
+
+.quantity-minus:hover,
+.quantity-plus:hover {
+    scale: 1.15;
+}
+
+.quantity-value {
+    min-width: 28px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.add-to-cart-button {
+    flex: 1;
+}
+
+
+/* =========================
+   TOAST MESSAGE
+========================= */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    z-index: 2000;
+
+    max-width: calc(100% - 32px);
+    padding: 12px 22px;
+    border: 3px solid var(--pink);
+    border-radius: 40px;
+
+    background: #fff;
+    color: var(--brown);
+    font-weight: 600;
+    box-shadow: 0 12px 30px #f4679d55;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 30px);
+    transition: opacity .3s, visibility .3s, transform .45s var(--pop);
+}
+
+.toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+
+/* =========================
+   DESKTOP / MOBILE
+========================= */
+
+@media (min-width: 600px) {
+    .cart-panel {
+        width: 430px;
+    }
+}
+
+@media (max-width: 860px) {
+    .cart-button {
+        width: 36px;
+        height: 36px;
+    }
+
+    .cart-badge {
+        top: -7px;
+        right: -7px;
+        min-width: 20px;
+        height: 20px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 520px) {
+    .cart-panel {
+        border-radius: 28px 0 0 28px;
+    }
+
+    .cart-body,
+    .checkout-view {
+        padding-inline: 16px;
+    }
+
+    .cart-item img {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+/* =========================
+   BACK TO CART BUTTON
+========================= */
+
+.back-to-cart-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px;
+    margin-bottom: 20px;
+
+    background: #fff;
+    border: 1.5px solid #e8cbd7;
+    border-radius: 30px;
+
+    color: #a66f86;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.back-to-cart-button span {
+    font-size: 18px;
+    transition: transform 0.25s ease;
+    transform: translateY(-2px);
+}
+
+.back-to-cart-button:hover {
+    background: #f0d2de;
+    border-color: #d58fac;
+    color: #ab6d89;
+}
+
+.back-to-cart-button:hover span {
+    transform: translate(-3px, -2px);   
+}
+
+.order-note-message p {
+    margin-bottom: 12px;
+    line-height: 1.6;
+}
+
+.order-note-message p:last-child {
+    margin-bottom: 0;
+}
+
+/* DESKTOP CART PANEL CORNER FIX */
+
+@media (min-width: 861px) {
+    .cart-panel {
+        overflow: hidden;
+    }
+}
+
+/* =========================
+   VIEW CART BUTTON (in product modal)
+========================= */
+
+.view-cart-button {
+    padding: 11px 16px;
+    color: var(--pink-d);
+    font-family: var(--body);
+    font-weight: 600;
+    background: #fff;
+    border: 3px solid var(--pink-l);
+    border-radius: 18px;
+    cursor: pointer;
+}
+
+.view-cart-button:hover {
+    background: var(--pink-l);
+}
+
+.add-to-cart-bar {
+    flex-wrap: wrap;
+}
+
+
+/* =========================
+   ORDER COPIED VIEW
+========================= */
+
+.order-copied {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 30px 6px;
+    text-align: center;
+    font-family: var(--body);
+}
+
+.order-copied h2 {
+    font-family: var(--head);
+    color: var(--pink-d);
+}
+
+.messenger-link,
+.order-copied-done,
+.order-copied-back {
+    display: block;
+    padding: 13px 22px;
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    border-radius: 18px;
+    cursor: pointer;
+}
+
+.messenger-link {
+    color: #fff;
+    background: linear-gradient(180deg, #ff8fba, var(--pink));
+    border: 3px solid #fff;
+    box-shadow: 0 5px 0 #cf3b74;
+}
+
+.order-copied-done {
+    color: var(--pink-d);
+    background: #fff;
+    border: 3px solid var(--pink-l);
+}
+
+.order-copied-back {
+    color: var(--brown);
+    background: transparent;
+    border: 0;
+    text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ==========================================================
+   ADD TO CART BAR - works on every screen size and text size
+   Fits on one row when there is room, otherwise it wraps:
+   [ - 1 + ] [ Add to Cart ]
+   [        View Cart       ]
+   ========================================================== */
+.add-to-cart-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.add-to-cart-bar .cart-quantity {
+    flex: 0 0 auto;
+}
+
+.add-to-cart-bar .add-to-cart-button {
+    flex: 1 1 9.5rem;
+    min-width: 0;
+    padding-inline: 1rem;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.add-to-cart-bar .view-cart-button {
+    flex: 1 1 100%;
+    text-align: center;
+}

@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Products | WhimSinery</title>
+    <meta name="description" content="Browse WhimSinery button pins, acrylic keychains and sticker sheets, and send your order through Messenger.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@400;500;600&family=Mali:wght@600;700&display=swap">
+    <link rel="icon" href="image/Logo.png" type="image/png">
+    <link rel="stylesheet" href="css/products.css">
+    <link rel="stylesheet" href="css/cart.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="header">
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                Whimsinery
+            </a>
+
+            <ul class="nav-links">
+
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html" class="active">Products</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+
+                <!-- CART ICON -->
+                <li class="nav-cart">
+
+                    <button
+                        class="cart-button"
+                        id="cartButton"
+                        type="button"
+                        aria-label="Open shopping cart">
+
+                        <svg viewBox="0 0 24 24"
+                            width="22"
+                            height="22"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true">
+
+                            <circle cx="9" cy="20" r="1.4"></circle>
+                            <circle cx="18" cy="20" r="1.4"></circle>
+
+                            <path d="M2 3h3l2.7 12.2a1.6 1.6 0 0 0 1.6 1.3h8.1a1.6 1.6 0 0 0 1.6-1.2L21 8H6"></path>
+
+                        </svg>
+
+                        <span class="cart-badge" id="cartBadge" hidden>0</span>
+
+                    </button>
+
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- PRODUCTS INTRO -->
+        <section class="products-intro">
+
+            <p class="products-label">✦ OUR LITTLE COLLECTION ✦</p>
+
+            <h1>Explore Our Products</h1>
+
+            <p>
+                Find something cute to add a little joy
+                to your everyday life.
+            </p>
+
+        </section>
+
+
+        <!-- PRODUCT COLLECTION -->
+        <section class="products-section">
+
+            <!-- CATEGORY VIEW -->
+            <div id="categoryView">
+
+                <div class="products-heading">
+                    <h2>Our Products</h2>
+                </div>
+
+                <div class="products-grid">
+
+                    <button class="product-card" type="button" data-category="button-pins">
+
+                        <div class="product-image">
+                            <img src="image/Pins/button pins.jpeg" alt="Button Pins">
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Button Pins</h3>
+                            <span>Explore Collection →</span>
+                        </div>
+
+                    </button>
+
+
+                    <button class="product-card" type="button" data-category="acrylic-keychains">
+
+                        <div class="product-image">
+                            <img src="image/acrylic-keychains/keychain.jpeg" alt="Acrylic Keychains">
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Acrylic Keychains</h3>
+                            <span>Explore Collection →</span>
+                        </div>
+
+                    </button>
+
+
+                    <button class="product-card" type="button" data-category="sticker-sheets">
+
+                        <div class="product-image">
+                            <img src="image/sticker-sheets/Sticker sheet.jpg" alt="Sticker Sheets">
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Sticker Sheets</h3>
+                            <span>Explore Collection →</span>
+                        </div>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTON PINS COLLECTION -->
+            <div class="collection-view" id="buttonPinsCollection" hidden>
+
+                <div class="collection-heading">
+                    <h2>Button Pins</h2>
+                </div>
+
+                <div class="design-grid">
+
+                    <button class="design-card" type="button" data-design="BP-Design 01" data-code="BP-01">
+                        <div class="design-image">
+                            <img src="image/Pins/a.jpg" alt="Button Pin Design 01">
+                        </div>
+                        <div class="design-info">
+                            <h3>BP-Design 01</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="BP-Design 02" data-code="BP-02">
+                        <div class="design-image">
+                            <img src="image/Pins/b.jpg" alt="Button Pin Design 02">
+                        </div>
+                        <div class="design-info">
+                            <h3>BP-Design 02</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="BP-Design 03" data-code="BP-03">
+                        <div class="design-image">
+                            <img src="image/Pins/c.jpg" alt="Button Pin Design 03">
+                        </div>
+                        <div class="design-info">
+                            <h3>BP-Design 03</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="BP-Design 04" data-code="BP-04">
+                        <div class="design-image">
+                            <img src="image/Pins/d.jpg" alt="Button Pin Design 04">
+                        </div>
+                        <div class="design-info">
+                            <h3>BP-Design 04</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="BP-Design 05" data-code="BP-05">
+                        <div class="design-image">
+                            <img src="image/Pins/e.jpg" alt="Button Pin Design 05">
+                        </div>
+                        <div class="design-info">
+                            <h3>BP-Design 05</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="BP-Design 06" data-code="BP-06">
+                        <div class="design-image">
+                            <img src="image/Pins/f.jpg" alt="Button Pin Design 06">
+                        </div>
+                        <div class="design-info">
+                            <h3>BP-Design 06</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="BP-Design 07" data-code="BP-07">
+
+                        <div class="design-image">
+                            <img src="image/Pins/g.jpg" alt="Button Pin Design 07">
+                        </div>
+                        <div class="design-info">
+                            <h3>BP-Design 07</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="BP-Design 08" data-code="BP-08">
+                        <div class="design-image">
+                            <img src="image/Pins/h.jpg" alt="Button Pin Design 08">
+                        </div>
+                        <div class="design-info">
+                            <h3>BP-Design 08</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="BP-Design 09" data-code="BP-09">
+                        <div class="design-image">
+                            <img src="image/Pins/i.jpg" alt="Button Pin Design 09">
+                        </div>
+                        <div class="design-info">
+                            <h3>BP-Design 09</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="BP-Design 10" data-code="BP-10">
+                        <div class="design-image">
+                            <img src="image/Pins/j.jpg" alt="Button Pin Design 10">
+                        </div>
+                        <div class="design-info">
+                            <h3>BP-Design 10</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="BP-Design 11" data-code="BP-11">
+                        <div class="design-image">
+                            <img src="image/Pins/k.jpg" alt="Button Pin Design 11">
+                        </div>
+                        <div class="design-info">
+                            <h3>BP-Design 11</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="BP-Design 12" data-code="BP-12">
+                        <div class="design-image">
+                            <img src="image/Pins/l.jpg" alt="Button Pin Design 12">
+                        </div>
+                        <div class="design-info">
+                            <h3>BP-Design 12</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="BP-Design 13" data-code="BP-13">
+                        <div class="design-image">
+                            <img src="image/Pins/m.jpg" alt="Button Pin Design 13">
+                        </div>
+                        <div class="design-info">
+                            <h3>BP-Design 13</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="BP-Design 14" data-code="BP-14">
+                        <div class="design-image">
+                            <img src="image/Pins/n.jpg" alt="Button Pin Design 14">
+                        </div>
+                        <div class="design-info">
+                            <h3>BP-Design 14</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="BP-Design 15" data-code="BP-15">
+                        <div class="design-image">
+                            <img src="image/Pins/o.jpg" alt="Button Pin Design 15">
+                        </div>
+                        <div class="design-info">
+                            <h3>BP-Design 15</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="BP-Design 16" data-code="BP-16">
+                        <div class="design-image">
+                            <img src="image/Pins/p.jpg" alt="Button Pin Design 16">
+                        </div>
+                        <div class="design-info">
+                            <h3>BP-Design 16</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                </div>
+
+                <div class="collection-back">
+                    <button class="back-button" id="backToCategories" type="button">
+                        ← Back to Products
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- ACRYLIC KEYCHAINS COLLECTION -->
+            <div class="collection-view" id="acrylicKeychainsCollection" hidden>
+
+                <div class="collection-heading">
+                    <h2>Acrylic Keychains</h2>
+                </div>
+
+                <div class="design-grid">
+
+                    <button class="design-card" type="button" data-design="Animal Crew 01" data-code="AK-01">
+                        <div class="design-image">
+                            <img src="image/acrylic-keychains/ak 1.jpg" alt="Animal Crew Design 01">
+                        </div>
+                        <div class="design-info">
+                            <h3>Animal Crew 01</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="Animal Crew 02" data-code="AK-02">
+                        <div class="design-image">
+                            <img src="image/acrylic-keychains/ak 2.jpg" alt="Animal Crew Design 02">
+                        </div>
+                        <div class="design-info">
+                            <h3>Animal Crew 02</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="Animal Crew 03" data-code="AK-03">
+                        <div class="design-image">
+                            <img src="image/acrylic-keychains/ak 3.jpg" alt="Animal Crew Design 03">
+                        </div>
+                        <div class="design-info">
+                            <h3>Animal Crew 03</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="Animal Crew 04" data-code="AK-04">
+                        <div class="design-image">
+                            <img src="image/acrylic-keychains/ak 4.jpg" alt="Animal Crew Design 04">
+                        </div>
+                        <div class="design-info">
+                            <h3>Animal Crew 04</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="Animal Crew 05" data-code="AK-05">
+                        <div class="design-image">
+                            <img src="image/acrylic-keychains/ak 5.jpg" alt="Animal Crew Design 05">
+                        </div>
+                        <div class="design-info">
+                            <h3>Animal Crew 05</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="Animal Crew 06" data-code="AK-06">
+                        <div class="design-image">
+                            <img src="image/acrylic-keychains/ak 6.jpg" alt="Animal Crew Design 06">
+                        </div>
+                        <div class="design-info">
+                            <h3>Animal Crew 06</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                </div>
+
+                <div class="collection-back">
+                    <button class="back-button" id="backFromKeychains" type="button">
+                        ← Back to Products
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- STICKER SHEETS COLLECTION -->
+            <div class="collection-view" id="stickerSheetsCollection" hidden>
+
+                <div class="collection-heading">
+                    <h2>Sticker Sheets</h2>
+                </div>
+
+                <div class="design-grid">
+
+                    <button class="design-card" type="button" data-design="Sticker Design 01" data-code="ST-01">
+                        <div class="design-image">
+                            <img src="image/sticker-sheets/st 1.jpg" alt="Sticker Design 01">
+                        </div>
+                        <div class="design-info">
+                            <h3>Sticker Design 01</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+                    <button class="design-card" type="button" data-design="Sticker Design 02" data-code="ST-02">
+                        <div class="design-image">
+                            <img src="image/sticker-sheets/st 2.jpg" alt="Sticker Design 02">
+                        </div>
+                        <div class="design-info">
+                            <h3>Sticker Design 02</h3>
+                            <span>View Details →</span>
+                        </div>
+                    </button>
+
+            </div>
+
+                <div class="collection-back">
+                    <button class="back-button" id="backFromStickers" type="button">
+                        ← Back to Products
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCT DETAILS MODAL -->
+        <div class="product-modal" id="productModal">
+
+            <div class="modal-content">
+
+                <button class="modal-close" id="modalClose" type="button" aria-label="Close product details">
+                    &times;
+                </button>
+
+
+            <!-- BUTTON PINS DETAILS -->
+             <div class="product-details" id="button-pins" data-base-price="0">
+
+                 <div class="details-image">
+                      <img src="image/Pins/button%20pins.jpeg" alt="Button Pins">
+
+                    <div class="pins-preview">
+                      <img src="image/Pins/glitter.jpeg" alt="Pin Option 1">
+                      <img src="image/Pins/matt.jpeg" alt="Pin Option 2">
+                      <img src="image/Pins/glossy.jpeg" alt="Pin Option 3">
+                    </div>
+                 </div>
+             
+                    <div class="details-content">
+
+                        <p class="details-label">PRODUCT DETAILS</p>
+
+                        <h2>Button Pins</h2>
+
+                        <p>
+                            Customize your own button pins!
+                            Perfect for bags, lanyards, and pouches.
+                        </p>
+
+                        <h3>Choose a Size</h3>
+
+                        <div class="option-group" data-group="Size">
+
+                            <label class="option-chip">
+                                <input type="radio" name="pinSize" value="32mm" data-price="15">
+                                <span>32mm · ₱15</span>
+                            </label>
+
+                            <label class="option-chip">
+                                <input type="radio" name="pinSize" value="44mm" data-price="18">
+                                <span>44mm · ₱18</span>
+                            </label>
+
+                            <label class="option-chip">
+                                <input type="radio" name="pinSize" value="58mm" data-price="20">
+                                <span>58mm · ₱20</span>
+                            </label>
+
+                        </div>
+
+
+                        <h3>Choose a Texture</h3>
+
+                        <div class="option-group" data-group="Texture">
+
+                            <label class="option-chip">
+                                <input type="radio" name="pinTexture" value="Glittery">
+                                <span>Glittery</span>
+                            </label>
+
+                            <label class="option-chip">
+                                <input type="radio" name="pinTexture" value="Matte Glitter">
+                                <span>Matte Glitter</span>
+                            </label>
+
+                            <label class="option-chip">
+                                <input type="radio" name="pinTexture" value="Glossy">
+                                <span>Glossy</span>
+                            </label>
+
+                        </div>
+
+
+                        <h3>Packaging</h3>
+
+                        <p>
+                            Each pin comes with printed backing paper
+                            and protective plastic packaging.
+                        </p>
+
+                        <p class="bulk-note">
+                            Bulk discounts are available depending on the quantity ordered.
+                        </p>
+
+                        <label for="pinNotes">Add Notes (Optional)</label>
+
+                        <textarea id="pinNotes" placeholder="Add your customization notes..."></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ACRYLIC KEYCHAINS DETAILS -->
+                <div class="product-details" id="acrylic-keychains" data-base-price="0">
+
+                    <div class="details-image">
+                      <img src="image/acrylic-keychains/ak 1.jpg" alt="Acrylic Keychains">
+
+                      <div class="attachment-preview">
+                        <img src="image/acrylic-keychains/clasp hook.jpg" alt="Attachment 1">
+                        <img src="image/acrylic-keychains/keyring.jpg" alt="Attachment 2">
+                        <img src="image/acrylic-keychains/ballchain.jpg" alt="Attachment 3">
+                      </div>
+                </div>
+
+                    <div class="details-content">
+
+                        <p class="details-label">PRODUCT DETAILS</p>
+
+                        <h2>Acrylic Keychains</h2>
+
+                        <p>
+                            LDC Animal Crew acrylic keychains.
+                            Choose your preferred attachment!
+                        </p>
+
+                        <h3>Choose an Attachment</h3>
+
+                        <div class="option-group" data-group="Attachment">
+
+                            <label class="option-chip">
+                                <input type="radio" name="keychainAttachment" value="Swivel Lobster Clasp Hook (Colored)" data-price="45">
+                                <span>Swivel Lobster Clasp Hook (Colored) · ₱45</span>
+                            </label>
+
+                            <label class="option-chip">
+                                <input type="radio" name="keychainAttachment" value="Metal Keyring with Chain (Silver)" data-price="49">
+                                <span>Metal Keyring with Chain (Silver) · ₱49</span>
+                            </label>
+
+                            <label class="option-chip">
+                                <input type="radio" name="keychainAttachment" value="Metal Ball Chain (Colored)" data-price="49">
+                                <span>Metal Ball Chain (Colored) · ₱49</span>
+                            </label>
+                        
+                        </div>
+
+                        <p class="bulk-note">
+                            Bundle discounts are available when purchasing multiple keychains
+                            or the complete 6-character crew.
+                        </p>
+
+                        <label for="keychainNotes">Add Notes (Optional)</label>
+
+                        <textarea id="keychainNotes" placeholder="Add your customization notes..."></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STICKER SHEETS DETAILS -->
+                <div class="product-details" id="sticker-sheets" data-base-price="35">
+
+                    <div class="details-image">
+                        <img src="image/sticker-sheets/Sticker sheet.jpg" alt="Sticker Sheets">
+                    </div>
+
+                    <div class="details-content">
+
+                        <p class="details-label">PRODUCT DETAILS</p>
+
+                        <h2>Sticker Sheets</h2>
+
+                        <p>
+                            Our sticker sheets feature multiple designs printed on one backing sheet.
+                            Each sticker can be peeled off individually. They're waterproof and
+                            available in different finishes. Custom designs are also accepted!
+                        </p>
+
+                        <h3>Choose a Finish</h3>
+
+                        <div class="option-group" data-group="Finish">
+
+                            <label class="option-chip">
+                                <input type="radio" name="stickerFinish" value="Glossy">
+                                <span>Glossy</span>
+                            </label>
+
+                            <label class="option-chip">
+                                <input type="radio" name="stickerFinish" value="Matte Glittery">
+                                <span>Matte Glittery</span>
+                            </label>
+
+                            <label class="option-chip">
+                                <input type="radio" name="stickerFinish" value="Glittery">
+                                <span>Glittery</span>
+                            </label>
+
+                        </div>
+
+                        <h3>Price</h3>
+
+                        <p>Sticker Sheet — ₱35</p>
+
+                        <p class="bulk-note">
+                            Bulk discounts are available. Custom designs are also accepted!
+                        </p>
+
+                        <label for="stickerNotes">Add Notes (Optional)</label>
+
+                        <textarea id="stickerNotes" placeholder="Add your customization notes..."></textarea>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <h2>Whimsinery</h2>
+
+        <p>Where whimsy meets stationeries</p>
+
+        <div class="footer-links">
+
+            <a href="https://www.facebook.com/share/1QbNZPmwkb/?mibextid=wwXIfr"
+                target="_blank"
+                rel="noopener noreferrer">
+                Facebook
+            </a>
+
+            <span>·</span>
+
+            <a href="https://www.instagram.com/whimsinery?avpt=MWxzdWpmeGduNml0cg=="
+                target="_blank"
+                rel="noopener noreferrer">
+                Instagram
+            </a>
+
+            <span>·</span>
+
+            <a href="tel:09061380459">Contact</a>
+
+        </div>
+
+        <small>© Whimsinery. All rights reserved.</small>
+
+    </footer>
+
+
+    <!-- SHOPPING CART OVERLAY -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+
+    <!-- SHOPPING CART SIDE PANEL -->
+    <aside
+        class="cart-panel"
+        id="cartPanel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="cartTitle"
+        inert>
+
+        <header class="cart-head">
+
+            <h2 id="cartTitle">Your Cart</h2>
+
+            <button
+                class="cart-close"
+                type="button"
+                data-act="close"
+                aria-label="Close cart">
+
+                &times;
+
+            </button>
+
+        </header>
+
+
+        <!-- CART ITEMS ARE RENDERED HERE -->
+        <div class="cart-body" id="cartBody"></div>
+
+
+        <!-- CART TOTAL AND CHECKOUT BUTTON -->
+        <div class="cart-foot" id="cartFoot"></div>
+
+    </aside>
+
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/products.js"></script>
+    <script src="js/cart.js"></script>
+
+</body>
+
+</html>
